@@ -2,7 +2,7 @@
 name = "project-hangman-game"
 version = "0.1.0"
 description = ""
-authors = ["Sviatoslav Fediaev"]
+authors = ["Sviatoslav Fediaev <s.fediaev@innopolis.university>"]
 readme = "README.md"
 
 [tool.poetry.dependencies]
