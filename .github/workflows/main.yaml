@@ -1,0 +1,29 @@
+name: lab security
+
+on:
+  push:
+
+jobs:
+  bandit:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install Poetry
+        run: pip install poetry==2.3.2
+
+      - name: Install project dependencies
+        run: poetry install --no-interaction --no-root
+
+      - name: Install Bandit
+        run: poetry run python -m pip install bandit
+
+      - name: Run Bandit
+        run: poetry run python -m bandit -r app
